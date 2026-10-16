@@ -114,11 +114,11 @@ class OTLP(base.Driver):
             return "REQUESTS_{}_{}".format(
                 info["requests"]["method"], info["requests"]["hostname"]
             )
-        return str(payload["name"]).rstrip("-start")
+        return str(payload["name"]).removesuffix("-start")
 
     def notify(self, info: dict[str, Any], **kwargs: Any) -> None:
         payload = info
-        if payload["name"].endswith("start"):
+        if payload["name"].endswith("-start"):
             ctx = None
             trace_id = utils.uuid_to_int128(payload["base_id"])
             if payload["base_id"] != payload["parent_id"]:

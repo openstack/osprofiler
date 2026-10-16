@@ -137,6 +137,15 @@ class OTLPTestCase(test.TestCase):
         self.driver.notify(self.payload_stop)
         mock_end.assert_called_once()
 
+    def test_span_name(self):
+        for name, expected in (
+            ("api-start", "api"),
+            ("driver-start", "driver"),
+            ("rest-start", "rest"),
+        ):
+            self.payload_start["name"] = name
+            self.assertEqual(expected, self.driver._name(self.payload_start))
+
     def test_service_name_default(self):
         self.assertEqual(
             "pr1-svc1", self.driver._get_service_name(cfg.CONF, "pr1", "svc1")
