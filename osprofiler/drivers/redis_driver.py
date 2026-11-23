@@ -241,12 +241,12 @@ class RedisSentinel(Redis, base.Driver):
         self.conf = conf
         socket_timeout = self.conf.profiler.socket_timeout
         parsed_url = parser.urlparse(self.connection_str)
-        sentinel = Sentinel(  # type: ignore[no-untyped-call]
-            [(parsed_url.hostname, int(parsed_url.port))],  # type: ignore[arg-type]
+        sentinel = Sentinel(
+            [(parsed_url.hostname, int(parsed_url.port))],  # type: ignore[arg-type,list-item]
             password=parsed_url.password,
             socket_timeout=socket_timeout,
         )
-        self.db = sentinel.master_for(  # type: ignore[no-untyped-call]
+        self.db = sentinel.master_for(
             self.conf.profiler.sentinel_service_name,
             socket_timeout=socket_timeout,
         )
