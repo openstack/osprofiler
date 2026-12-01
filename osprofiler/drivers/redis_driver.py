@@ -240,9 +240,17 @@ class RedisSentinel(Redis, base.Driver):
 
         self.conf = conf
         socket_timeout = self.conf.profiler.socket_timeout
+
         parsed_url = parser.urlparse(self.connection_str)
+        host = parsed_url.hostname
+        if host is None:
+            raise exc.CommandError("No hostname in connection_str")
+        port = parsed_url.port
+        if port is None:
+            port = 26379
+
         sentinel = Sentinel(
-            [(parsed_url.hostname, int(parsed_url.port))],  # type: ignore[arg-type,list-item]
+            [(host, port)],
             password=parsed_url.password,
             socket_timeout=socket_timeout,
         )
