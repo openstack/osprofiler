@@ -13,17 +13,13 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
-from __future__ import annotations
-
-from typing import Any, TypeGuard, TYPE_CHECKING
+from typing import Any, TypeGuard
+from wsgiref.types import WSGIApplication
 
 import webob.dec
 
 from osprofiler import _utils as utils
 from osprofiler import profiler
-
-if TYPE_CHECKING:
-    from _typeshed.wsgi import WSGIApplication
 
 
 # Trace keys that are required or optional, any other
