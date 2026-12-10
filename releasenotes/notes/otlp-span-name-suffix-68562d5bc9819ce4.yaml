@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    The OTLP driver no longer cuts trailing letters off span names. The
+    ``-start`` suffix was removed with ``str.rstrip``, which strips any of
+    its characters, so a trace point named ``driver`` became a span named
+    ``drive``.
